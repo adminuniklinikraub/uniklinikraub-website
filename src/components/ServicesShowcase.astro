@@ -40,9 +40,9 @@ const categories = [
           </h2>
         </div>
 
-        <!-- 5 Clean Pill Tabs -->
+        <!-- 5 Clean Pill Tabs (Single swipeable horizontal row on mobile) -->
         <div
-          class="flex max-w-full flex-wrap gap-1.5 rounded-3xl border border-white/20 bg-white/10 p-1.5 backdrop-blur-md lg:rounded-full"
+          class="no-scrollbar flex max-w-full flex-nowrap gap-1.5 overflow-x-auto scroll-smooth rounded-full border border-white/20 bg-white/10 p-1.5 backdrop-blur-md snap-x snap-mandatory"
           role="tablist"
           aria-label={t.services.eyebrow}
         >
@@ -53,7 +53,7 @@ const categories = [
               aria-selected={idx === 0 ? 'true' : 'false'}
               data-service-tab={cat.id}
               class:list={[
-                'service-tab cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm',
+                'service-tab shrink-0 snap-center cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm',
                 idx === 0
                   ? 'bg-uni-coral text-white shadow-[0_6px_16px_rgba(232,76,61,0.38)]'
                   : 'text-white/80 hover:bg-white/10 hover:text-white',
@@ -189,6 +189,7 @@ const categories = [
       cards.forEach((card) => {
         card.classList.toggle('hidden', card.dataset.serviceCard !== target);
       });
+      tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     });
   });
 
