@@ -1,0 +1,68 @@
+---
+import { CLINIC, type Locale } from '@/data/clinic';
+import { UI } from '@/data/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+---
+
+<section class="px-4 py-10 sm:px-6 lg:px-8">
+  <div class="mx-auto grid max-w-6xl overflow-hidden rounded-[2.25rem] border border-uni-navy/10 bg-white shadow-[0_24px_70px_rgba(17,51,112,0.08)] lg:grid-cols-2">
+    <!-- Left Editorial Column -->
+    <div class="reveal flex flex-col justify-center p-8 sm:p-12 lg:p-16">
+      <span class="text-xs font-semibold tracking-wider text-uni-coral uppercase">
+        {t.split.eyebrow}
+      </span>
+      <h2 class="font-display mt-3 text-3xl leading-[1.12] font-bold text-uni-navy sm:text-4xl">
+        {t.split.title}
+      </h2>
+      <p class="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">
+        {t.split.desc}
+      </p>
+      <div class="mt-8">
+        <button
+          type="button"
+          data-open-booking
+          class="cursor-pointer inline-flex items-center gap-2 rounded-full bg-uni-navy px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_26px_rgba(17,51,112,0.22)] transition hover:-translate-y-0.5 hover:bg-uni-navy-soft"
+        >
+          {t.split.ctaBook}
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Photo + Dark Glass Overlay Card -->
+    <div class="relative flex min-h-[360px] items-center justify-center overflow-hidden bg-uni-navy-deep p-8 sm:p-12">
+      <img
+        src="/images/clinic-interior.jpeg"
+        alt={CLINIC.name}
+        class="absolute inset-0 h-full w-full object-cover"
+        onerror="this.style.display='none';"
+      />
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(232,76,61,0.38),transparent_50%),linear-gradient(145deg,rgba(11,34,77,0.72),rgba(17,51,112,0.85))]"></div>
+
+      <div class="glass-dark squircle-lg relative z-10 max-w-sm p-7 text-center text-white">
+        <h3 class="font-display text-2xl font-bold leading-snug">{t.split.rightTitle}</h3>
+        <p class="mt-3 text-sm leading-relaxed text-white/80">{t.split.rightDesc}</p>
+        <a
+          href={`https://api.whatsapp.com/send?phone=${CLINIC.phoneRaw}&text=${encodeURIComponent(
+            locale === 'en'
+              ? 'Hi U.n.i KLINIK Raub, I would like to ask about your services.'
+              : 'Hi U.n.i KLINIK Raub, saya nak tanya mengenai servis klinik.'
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-[#062E16] transition hover:brightness-105"
+        >
+          {t.split.rightBtn}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

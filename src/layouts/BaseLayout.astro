@@ -1,0 +1,120 @@
+---
+import '@/styles/global.css';
+import { BNPL_PARTNERS, CLINIC, FAQS, PANELS, PATIENT_AREAS, SERVICES, type Locale } from '@/data/clinic';
+import { UI } from '@/data/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const canonicalUrl = locale === 'en' ? 'https://uniklinikraub.com.my/en/' : 'https://uniklinikraub.com.my/';
+const alternateUrl = locale === 'en' ? 'https://uniklinikraub.com.my/' : 'https://uniklinikraub.com.my/en/';
+
+const clinicJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  name: CLINIC.name,
+  alternateName: 'UNI Klinik Raub',
+  description: t.metaDescription,
+  url: canonicalUrl,
+  telephone: '+60186676674',
+  email: CLINIC.email,
+  hasMap: CLINIC.mapsUrl,
+  image: 'https://uniklinikraub.com.my/images/hero-clinic.jpeg',
+  logo: 'https://uniklinikraub.com.my/images/logo-uni-klinik-trimmed.png',
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '77, Tingkat Bawah, Jalan Tun Razak',
+    addressLocality: 'Raub',
+    addressRegion: 'Pahang',
+    postalCode: '27600',
+    addressCountry: 'MY',
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+  ],
+  areaServed: PATIENT_AREAS.map((area) => ({ '@type': 'Place', name: area })),
+  availableService: SERVICES.map((service) => ({
+    '@type': 'MedicalProcedure',
+    name: service.title[locale],
+    description: service.shortDesc[locale],
+  })),
+  paymentAccepted: [
+    'Cash',
+    'QR Pay',
+    ...BNPL_PARTNERS.map((b) => b.name),
+    ...PANELS.map((p) => p.name),
+  ].join(', '),
+  sameAs: [CLINIC.socials.instagram, CLINIC.socials.facebook, CLINIC.socials.tiktok],
+  medicalSpecialty: ['GeneralPractice', 'Physiotherapy', 'PrimaryCare'],
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.question[locale],
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer[locale],
+    },
+  })),
+};
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{t.metaTitle}</title>
+    <meta name="description" content={t.metaDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="ms" href="https://uniklinikraub.com.my/" />
+    <link rel="alternate" hreflang="en" href="https://uniklinikraub.com.my/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://uniklinikraub.com.my/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.metaTitle} />
+    <meta property="og:description" content={t.metaDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="https://uniklinikraub.com.my/images/hero-clinic.jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.metaTitle} />
+    <meta name="twitter:description" content={t.metaDescription} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(clinicJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+  </head>
+  <body class="bg-canvas text-ink selection:bg-uni-coral/20 selection:text-uni-navy">
+    <slot />
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>

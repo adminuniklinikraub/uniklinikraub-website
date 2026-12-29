@@ -1,0 +1,322 @@
+---
+import { PATIENT_AREAS, TEAM, type Locale } from '@/data/clinic';
+import { UI } from '@/data/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+
+// Equirectangular projection from real lat/lon bounds of Peninsular Malaysia
+const lonMin = 99.6, lonMax = 104.55;
+const latMin = 1.15, latMax = 6.85;
+const W = 400, H = 450;
+const padX = 24, padY = 18;
+const proj = (lat: number, lon: number) => ({
+  x: Math.round((padX + ((lon - lonMin) / (lonMax - lonMin)) * (W - padX * 2)) * 10) / 10,
+  y: Math.round((padY + ((latMax - lat) / (latMax - latMin)) * (H - padY * 2)) * 10) / 10,
+});
+
+const toPath = (pts: [number, number][], close = false) =>
+  pts.map(([lat, lon], i) => {
+    const p = proj(lat, lon);
+    return `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`;
+  }).join(' ') + (close ? ' Z' : '');
+
+// Accurate Peninsular Malaysia coastline
+const coastline: [number, number][] = [
+  [6.44, 100.12], [6.68, 100.35], [6.43, 100.78], [6.20, 101.08], [5.85, 101.02],
+  [5.75, 101.52], [5.95, 101.90], [6.23, 102.09], [6.18, 102.25], [6.03, 102.42],
+  [5.78, 102.58], [5.52, 102.86], [5.33, 103.14], [5.00, 103.32], [4.65, 103.44],
+  [4.24, 103.45], [3.95, 103.42], [3.81, 103.33], [3.50, 103.42], [3.22, 103.46],
+  [2.85, 103.52], [2.52, 103.78], [2.15, 103.98], [1.75, 104.14], [1.38, 104.22],
+  [1.33, 104.02], [1.44, 103.76], [1.28, 103.52], [1.52, 103.22], [1.75, 102.93],
+  [1.98, 102.62], [2.19, 102.25], [2.42, 101.85], [2.75, 101.48], [3.05, 101.34],
+  [3.42, 101.10], [3.82, 100.82], [4.22, 100.62], [4.68, 100.62], [5.08, 100.42],
+  [5.40, 100.38], [5.72, 100.36], [6.12, 100.28], [6.36, 100.14],
+];
+
+// Approximate real internal state borders for orientation
+const stateBorders: [number, number][][] = [
+  // Kelantan - Perak / Pahang / Terengganu
+  [[5.75, 101.52], [5.28, 101.55], [4.75, 101.62], [4.62, 102.18], [4.85, 102.45], [5.52, 102.50], [5.78, 102.58]],
+  // Pahang - Terengganu
+  [[4.85, 102.45], [4.65, 102.85], [4.38, 103.10], [4.24, 103.45]],
+  // Pahang - Perak / Selangor (Titiwangsa spine)
+  [[4.75, 101.62], [4.35, 101.38], [3.90, 101.58], [3.55, 101.76], [3.22, 101.88], [2.98, 102.08]],
+  // Selangor - Perak (north) & N9 (south)
+  [[3.82, 100.82], [3.82, 101.20], [3.90, 101.58]],
+  [[2.75, 101.48], [2.90, 101.82], [2.98, 102.08]],
+  // Pahang - N9 / Johor
+  [[2.98, 102.08], [2.85, 102.38], [2.62, 102.62], [2.72, 103.05], [2.85, 103.52]],
+  // N9 - Melaka - Johor
+  [[2.42, 101.85], [2.46, 102.28], [2.36, 102.58], [2.19, 102.25]],
+  [[2.62, 102.62], [2.45, 102.52], [2.36, 102.58], [2.12, 102.58], [1.98, 102.62]],
+];
+
+// Subtle shaded Pahang polygon
+const pahangFill: [number, number][] = [
+  [4.75, 101.62], [4.62, 102.18], [4.85, 102.45], [4.65, 102.85], [4.38, 103.10],
+  [4.24, 103.45], [3.81, 103.33], [3.22, 103.46], [2.85, 103.52], [2.72, 103.05],
+  [2.62, 102.62], [2.85, 102.38], [2.98, 102.08], [3.22, 101.88], [3.55, 101.76],
+  [3.90, 101.58], [4.35, 101.38],
+];
+
+const raub = proj(3.79, 101.86);
+const klMarker = proj(3.14, 101.69);
+
+const rawOrigins = [
+  { name: 'Kota Bharu', lat: 6.13, lon: 102.24, dx: 8, dy: -4, anchor: 'start' },
+  { name: 'Gua Musang', lat: 4.88, lon: 101.96, dx: 8, dy: -4, anchor: 'start' },
+  { name: 'Kuala Lipis', lat: 4.18, lon: 102.05, dx: -9, dy: -8, anchor: 'end' },
+  { name: 'Jerantut', lat: 3.94, lon: 102.36, dx: 9, dy: -5, anchor: 'start' },
+  { name: 'Kuantan', lat: 3.81, lon: 103.33, dx: 7, dy: -10, anchor: 'start' },
+  { name: 'Temerloh', lat: 3.45, lon: 102.42, dx: 9, dy: 5, anchor: 'start' },
+  { name: 'Mentakab', lat: 3.48, lon: 102.35, dx: -9, dy: 14, anchor: 'end' },
+  { name: 'Lembah Klang', lat: 3.14, lon: 101.68, dx: -9, dy: 5, anchor: 'end' },
+  { name: 'Melaka', lat: 2.19, lon: 102.25, dx: -9, dy: 5, anchor: 'end' },
+];
+const origins = rawOrigins.map((o) => ({ ...o, ...proj(o.lat, o.lon) }));
+
+const stateLabels = [
+  { name: 'KELANTAN', lat: 5.55, lon: 102.15 },
+  { name: 'TERENGGANU', lat: 4.98, lon: 102.98 },
+  { name: 'PERAK', lat: 4.78, lon: 101.02 },
+  { name: 'PAHANG', lat: 3.15, lon: 102.95 },
+  { name: 'SELANGOR', lat: 3.48, lon: 101.28 },
+  { name: 'KL', lat: 3.07, lon: 101.76 },
+  { name: 'MELAKA', lat: 2.34, lon: 102.22 },
+  { name: 'JOHOR', lat: 1.92, lon: 103.42 },
+].map((s) => ({ ...s, ...proj(s.lat, s.lon) }));
+---
+
+<section id="pasukan" class="px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+  <div class="mx-auto max-w-6xl space-y-8">
+    <!-- 1. Compact Horizontal Catchment Card: Text LEFT, Map RIGHT (md+ side-by-side) -->
+    <div class="reveal squircle-xl relative overflow-hidden bg-gradient-to-br from-uni-navy-deep via-uni-navy to-uni-navy-soft p-6 text-white shadow-[0_24px_65px_rgba(17,51,112,0.22)] sm:p-8 lg:p-9">
+      <div class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-uni-coral/22 blur-[100px]"></div>
+
+      <div class="relative z-10 grid items-center gap-6 md:grid-cols-12">
+        <!-- LEFT: Compact Copy & Pills -->
+        <div class="md:col-span-6 lg:col-span-7">
+          <span class="text-[11px] font-semibold tracking-wider text-uni-coral-soft uppercase">
+            {t.bento.leftEyebrow}
+          </span>
+          <h2 class="font-display mt-2 text-2xl leading-[1.12] font-bold sm:text-3xl lg:text-[2.25rem]">
+            {t.bento.leftTitle}
+          </h2>
+          <p class="mt-3 max-w-lg text-xs leading-relaxed text-white/80 sm:text-sm">
+            {t.bento.leftDesc}
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {PATIENT_AREAS.map((area, idx) => (
+              <span
+                class:list={[
+                  'rounded-full border px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur-md',
+                  idx === 0
+                    ? 'border-uni-coral-soft/70 bg-uni-coral/35 text-white'
+                    : 'border-white/20 bg-white/10 text-white/90',
+                ]}
+              >
+                {area}
+              </span>
+            ))}
+          </div>
+
+          <p class="mt-4 border-t border-white/15 pt-3 text-[11px] text-white/70">
+            {t.bento.trustNote}
+          </p>
+        </div>
+
+        <!-- RIGHT: Peninsular Malaysia Map with State Borders + Gua Musang -->
+        <div class="md:col-span-6 lg:col-span-5 md:flex md:justify-end">
+          <div class="relative w-full max-w-[340px] rounded-2xl border border-white/15 bg-[#081A3B]/70 p-2.5 shadow-inner backdrop-blur-md">
+            <svg
+              viewBox={`0 0 ${W} ${H}`}
+              class="h-auto w-full"
+              role="img"
+              aria-label="Peta Semenanjung Malaysia dengan sempadan negeri menunjukkan kawasan pesakit U.n.i KLINIK Raub termasuk Gua Musang"
+            >
+              <defs>
+                <radialGradient id="raubGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FF6B5C" stop-opacity="0.88" />
+                  <stop offset="100%" stop-color="#FF6B5C" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="landFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.12)" />
+                  <stop offset="100%" stop-color="rgba(120,165,255,0.08)" />
+                </linearGradient>
+              </defs>
+
+              <!-- Coastline -->
+              <path
+                d={toPath(coastline, true)}
+                fill="url(#landFill)"
+                stroke="rgba(255,255,255,0.48)"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+
+              <!-- Shaded Pahang Highlight -->
+              <path
+                d={toPath(pahangFill, true)}
+                fill="rgba(232,76,61,0.11)"
+                stroke="none"
+              />
+
+              <!-- State Borders -->
+              {stateBorders.map((border) => (
+                <path
+                  d={toPath(border, false)}
+                  fill="none"
+                  stroke="rgba(255,255,255,0.28)"
+                  stroke-width="1"
+                  stroke-dasharray="2.5 2.5"
+                  stroke-linejoin="round"
+                />
+              ))}
+
+              <!-- Subtle State Name Labels -->
+              {stateLabels.map((st) => (
+                <text
+                  x={st.x}
+                  y={st.y}
+                  text-anchor="middle"
+                  fill="rgba(255,255,255,0.38)"
+                  font-size="8"
+                  font-weight="700"
+                  letter-spacing="0.8"
+                  font-family="Inter, sans-serif"
+                >
+                  {st.name}
+                </text>
+              ))}
+
+              <!-- Subtle Kuala Lumpur ring -->
+              <circle cx={klMarker.x} cy={klMarker.y} r="6.5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+
+              <!-- Animated Route Arcs -> Raub -->
+              {origins.map((city) => {
+                const mx = (city.x + raub.x) / 2 + (city.x > raub.x ? 9 : -9);
+                const my = (city.y + raub.y) / 2 - 12;
+                return (
+                  <path
+                    d={`M${city.x},${city.y} Q${mx},${my} ${raub.x},${raub.y}`}
+                    fill="none"
+                    stroke="#FF6B5C"
+                    stroke-width="1.4"
+                    stroke-opacity="0.8"
+                    stroke-dasharray="4 4"
+                    class="map-route"
+                  />
+                );
+              })}
+
+              <!-- Origin Pins & Labels -->
+              {origins.map((city) => (
+                <g>
+                  <circle cx={city.x} cy={city.y} r="4" fill="#FFFFFF" stroke="#113370" stroke-width="1.5" />
+                  <text
+                    x={city.x + city.dx}
+                    y={city.y + city.dy}
+                    text-anchor={city.anchor}
+                    fill="#FFFFFF"
+                    font-size="10.2"
+                    font-weight="600"
+                    font-family="Inter, sans-serif"
+                  >
+                    {city.name}
+                  </text>
+                </g>
+              ))}
+
+              <!-- Central Hub: RAUB -->
+              <circle cx={raub.x} cy={raub.y} r="24" fill="url(#raubGlow)" class="animate-pulse" />
+              <circle cx={raub.x} cy={raub.y} r="7.5" fill="#E84C3D" stroke="#FFFFFF" stroke-width="2" />
+              <rect x={raub.x - 58} y={raub.y - 10} width="45" height="19" rx="9.5" fill="#E84C3D" />
+              <text
+                x={raub.x - 35.5}
+                y={raub.y + 3}
+                text-anchor="middle"
+                fill="#FFFFFF"
+                font-size="10"
+                font-weight="800"
+                font-family="Plus Jakarta Sans, sans-serif"
+              >
+                RAUB
+              </text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Team Showcase Card (Transparent PNG Cutouts!) -->
+    <div class="reveal glass-light squircle-xl p-7 sm:p-9">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold tracking-wider text-uni-coral uppercase">
+            {t.bento.rightEyebrow}
+          </span>
+          <h3 class="font-display mt-1.5 text-2xl font-bold text-uni-navy sm:text-3xl">
+            {t.bento.rightTitle}
+          </h3>
+        </div>
+        <button
+          type="button"
+          data-open-booking
+          class="cursor-pointer rounded-full bg-uni-navy px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-uni-navy-soft sm:text-sm"
+        >
+          {t.bento.rightCta}
+        </button>
+      </div>
+
+      <div class="mt-7 grid gap-5 sm:grid-cols-3">
+        {TEAM.map((member) => (
+          <article class="group overflow-hidden rounded-3xl border border-uni-navy/8 bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <div class="relative flex aspect-[4/4.4] items-end justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-[#EDF2FC] via-[#E4ECFA] to-[#D8E4F8] px-3 pt-4">
+              <img
+                src={member.image}
+                alt={member.name}
+                class="h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_12px_20px_rgba(17,51,112,0.16)] transition duration-500 group-hover:scale-105"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div
+                class={`hidden h-full w-full items-center justify-center rounded-2xl bg-gradient-to-br ${member.accent} text-white`}
+                aria-hidden="true"
+              >
+                <span class="font-display text-3xl font-bold tracking-tight">{member.initials}</span>
+              </div>
+            </div>
+            <div class="mt-4 px-1">
+              <h4 class="font-display text-base leading-snug font-bold text-uni-navy">{member.name}</h4>
+              <p class="mt-0.5 text-xs font-semibold text-uni-coral">{member.role[locale]}</p>
+              {member.credential[locale] && (
+                <p class="mt-0.5 text-[11px] font-medium text-ink-muted">{member.credential[locale]}</p>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes dash-flow {
+    to {
+      stroke-dashoffset: -16;
+    }
+  }
+  .map-route {
+    animation: dash-flow 1.8s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .map-route {
+      animation: none;
+    }
+  }
+</style>
