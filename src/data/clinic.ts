@@ -7,7 +7,7 @@ export interface LocalizedText {
 
 export interface ClinicService {
   id: string;
-  category: 'joint' | 'general' | 'family' | 'screening';
+  category: 'joint' | 'weight' | 'general' | 'family' | 'screening';
   title: LocalizedText;
   shortDesc: LocalizedText;
   badge: LocalizedText;
@@ -118,7 +118,49 @@ export const SERVICES: ClinicService[] = [
     badge: { ms: 'Permintaan Tinggi', en: 'High Demand' },
   },
 
-  // Tab 2: Rawatan & Prosedur
+  // Tab 2: Pengurusan Berat Badan (Kategori Khas)
+  {
+    id: 'tirzepatide',
+    category: 'weight',
+    title: { ms: 'Tirzepatide', en: 'Tirzepatide' },
+    shortDesc: {
+      ms: 'Terapi dwi-reseptor GIP/GLP-1 di bawah seliaan doktor untuk pengurusan berat badan yang terancang (tertakluk kepada penilaian doktor).',
+      en: 'Doctor-supervised dual GIP/GLP-1 receptor therapy for structured weight management (subject to doctor assessment).',
+    },
+    badge: { ms: 'Seliaan Doktor', en: 'Doctor-Guided' },
+  },
+  {
+    id: 'semaglutide',
+    category: 'weight',
+    title: { ms: 'Semaglutide', en: 'Semaglutide' },
+    shortDesc: {
+      ms: 'Terapi GLP-1 bagi membantu mengawal selera makan dan menyokong penurunan berat badan secara berperingkat (tertakluk kepada penilaian doktor).',
+      en: 'GLP-1 therapy to help manage appetite and support gradual weight loss (subject to doctor assessment).',
+    },
+    badge: { ms: 'GLP-1', en: 'GLP-1' },
+  },
+  {
+    id: 'wegovy',
+    category: 'weight',
+    title: { ms: 'Wegovy', en: 'Wegovy' },
+    shortDesc: {
+      ms: 'Pilihan preskripsi pengurusan berat badan dengan pemantauan berkala dan konsultasi peribadi oleh doktor (tertakluk kepada penilaian doktor).',
+      en: 'Prescription weight management option with regular monitoring and personal doctor consultations (subject to doctor assessment).',
+    },
+    badge: { ms: 'Preskripsi', en: 'Prescription' },
+  },
+  {
+    id: 'puro-fenofitto',
+    category: 'weight',
+    title: { ms: 'PURO Fenofitto', en: 'PURO Fenofitto' },
+    shortDesc: {
+      ms: 'Pilihan sokongan pengurusan berat badan & kesihatan metabolik sebagai pelengkap pelan pemakanan dan gaya hidup sihat.',
+      en: 'Weight management & metabolic wellness support designed to complement a balanced diet and healthy lifestyle.',
+    },
+    badge: { ms: 'Sokongan Metabolik', en: 'Metabolic Support' },
+  },
+
+  // Tab 3: Rawatan & Prosedur
   {
     id: 'outpatient',
     category: 'general',
@@ -182,17 +224,7 @@ export const SERVICES: ClinicService[] = [
     badge: { ms: 'Pencegahan', en: 'Prevention' },
   },
 
-  // Tab 4: Saringan & Check-up
-  {
-    id: 'weight-management',
-    category: 'screening',
-    title: { ms: 'Pengurusan Berat Badan', en: 'Weight Management' },
-    shortDesc: {
-      ms: 'Program seliaan doktor untuk pengurusan berat badan termasuk pilihan Tirzepatide, Semaglutide, Wegovy & PURO Fenofitto (tertakluk kepada penilaian doktor).',
-      en: 'Doctor-supervised weight management program including Tirzepatide, Semaglutide, Wegovy & PURO Fenofitto options (subject to doctor assessment).',
-    },
-    badge: { ms: 'Seliaan Doktor', en: 'Doctor-Guided' },
-  },
+  // Tab 5: Saringan & Check-up
   {
     id: 'health-screening',
     category: 'screening',

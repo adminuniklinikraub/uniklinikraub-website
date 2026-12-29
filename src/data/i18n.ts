@@ -44,6 +44,7 @@ export const UI = {
       title: 'Penjagaan klinikal lengkap mengikut keperluan anda.',
       tabs: {
         joint: 'Sendi & Fisioterapi',
+        weight: 'Pengurusan Berat Badan',
         general: 'Rawatan & Prosedur',
         family: 'Ibu & Wanita (Asas)',
         screening: 'Saringan & Check-up',
@@ -163,6 +164,7 @@ export const UI = {
       title: 'Focused clinical care tailored to your needs.',
       tabs: {
         joint: 'Joint & Physio',
+        weight: 'Weight Management',
         general: 'General & Procedures',
         family: 'Women & Maternal (Basic)',
         screening: 'Screening & Check-up',

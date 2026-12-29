@@ -11,6 +11,7 @@ const t = UI[locale];
 
 const categories = [
   { id: 'joint', label: t.services.tabs.joint },
+  { id: 'weight', label: t.services.tabs.weight },
   { id: 'general', label: t.services.tabs.general },
   { id: 'family', label: t.services.tabs.family },
   { id: 'screening', label: t.services.tabs.screening },
@@ -39,7 +40,7 @@ const categories = [
           </h2>
         </div>
 
-        <!-- 4 Clean Pill Tabs -->
+        <!-- 5 Clean Pill Tabs -->
         <div
           class="flex max-w-full flex-wrap gap-1.5 rounded-3xl border border-white/20 bg-white/10 p-1.5 backdrop-blur-md lg:rounded-full"
           role="tablist"
@@ -64,8 +65,8 @@ const categories = [
         </div>
       </div>
 
-      <!-- 3-Column Balanced Services Grid -->
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
+      <!-- Adaptive Services Grid (3-col for 3-item tabs, 2x2 for 4-item Weight Management) -->
+      <div id="services-grid" class="mt-10 grid gap-5 md:grid-cols-3">
         {SERVICES.map((service) => (
           <article
             data-service-card={service.category}
@@ -108,6 +109,7 @@ const categories = [
 <script>
   const tabs = document.querySelectorAll<HTMLButtonElement>('[data-service-tab]');
   const cards = document.querySelectorAll<HTMLElement>('[data-service-card]');
+  const grid = document.getElementById('services-grid');
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -120,6 +122,11 @@ const categories = [
         t.classList.toggle('shadow-[0_6px_16px_rgba(232,76,61,0.38)]', active);
         t.classList.toggle('text-white/80', !active);
       });
+      if (grid) {
+        const isWeight = target === 'weight';
+        grid.classList.toggle('md:grid-cols-2', isWeight);
+        grid.classList.toggle('md:grid-cols-3', !isWeight);
+      }
       cards.forEach((card) => {
         card.classList.toggle('hidden', card.dataset.serviceCard !== target);
       });
