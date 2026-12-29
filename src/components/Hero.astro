@@ -10,8 +10,8 @@ const { locale } = Astro.props;
 const t = UI[locale];
 ---
 
-<section class="relative px-3 pt-3 sm:px-5 sm:pt-4">
-  <div class="squircle-xl relative mx-auto min-h-[420px] max-w-[1440px] overflow-hidden bg-uni-navy-deep shadow-[0_24px_70px_rgba(11,34,77,0.2)] sm:min-h-[460px]">
+<section class="relative px-2 pt-2 sm:px-5 sm:pt-4">
+  <div class="squircle-lg sm:squircle-xl relative mx-auto min-h-[420px] max-w-[1440px] overflow-hidden bg-uni-navy-deep shadow-[0_24px_70px_rgba(11,34,77,0.2)] sm:min-h-[460px]">
     <!-- Background Photo -->
     <img
       src="/images/hero-clinic.jpeg"
@@ -30,10 +30,10 @@ const t = UI[locale];
     <div class="pointer-events-none absolute -bottom-24 left-12 h-64 w-64 rounded-full bg-[#3B69B8]/25 blur-3xl"></div>
 
     <!-- Compact Hero Content -->
-    <div class="relative z-10 flex min-h-[420px] flex-col justify-end px-6 pb-8 pt-24 sm:min-h-[460px] sm:px-10 sm:pb-10 lg:px-14">
+    <div class="relative z-10 flex min-h-[420px] flex-col justify-end px-5 pb-7 pt-24 sm:min-h-[460px] sm:px-10 sm:pb-10 lg:px-14">
       <div class="grid items-end gap-6 md:grid-cols-12">
         <div class="md:col-span-7 lg:col-span-8">
-          <h1 class="font-display max-w-3xl text-3xl leading-[1.06] font-bold text-white sm:text-5xl lg:text-[3.5rem]">
+          <h1 class="font-display max-w-3xl text-[2rem] leading-[1.08] font-bold text-white sm:text-5xl lg:text-[3.5rem]">
             {t.hero.titleLine1}{' '}
             <span class="relative inline-block whitespace-nowrap">
               <span class="relative z-10 text-uni-coral-soft">{t.hero.titleHighlight}</span>

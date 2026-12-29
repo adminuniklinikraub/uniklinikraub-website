@@ -118,36 +118,36 @@ export const SERVICES: ClinicService[] = [
     badge: { ms: 'Permintaan Tinggi', en: 'High Demand' },
   },
 
-  // Tab 2: Pengurusan Berat Badan (Kategori Khas)
+  // Tab 2: Pengurusan Berat Badan (Kategori Khas — patuh & profesional)
   {
-    id: 'tirzepatide',
+    id: 'doctor-supervised-weight',
     category: 'weight',
-    title: { ms: 'Tirzepatide', en: 'Tirzepatide' },
+    title: { ms: 'Seliaan Doktor', en: 'Doctor-Guided Care' },
     shortDesc: {
-      ms: 'Terapi dwi-reseptor GIP/GLP-1 di bawah seliaan doktor untuk pengurusan berat badan yang terancang (tertakluk kepada penilaian doktor).',
-      en: 'Doctor-supervised dual GIP/GLP-1 receptor therapy for structured weight management (subject to doctor assessment).',
+      ms: 'Program pengurusan berat badan terancang di bawah seliaan doktor — pilihan rawatan ditentukan selepas penilaian kesihatan.',
+      en: 'Structured weight management program supervised by a doctor — treatment options are determined after a health assessment.',
     },
-    badge: { ms: 'Seliaan Doktor', en: 'Doctor-Guided' },
+    badge: { ms: 'Penilaian Klinikal', en: 'Clinical Assessment' },
   },
   {
-    id: 'semaglutide',
+    id: 'appetite-control',
     category: 'weight',
-    title: { ms: 'Semaglutide', en: 'Semaglutide' },
+    title: { ms: 'Kawalan Selera', en: 'Appetite Control' },
     shortDesc: {
-      ms: 'Terapi GLP-1 bagi membantu mengawal selera makan dan menyokong penurunan berat badan secara berperingkat (tertakluk kepada penilaian doktor).',
-      en: 'GLP-1 therapy to help manage appetite and support gradual weight loss (subject to doctor assessment).',
+      ms: 'Pendekatan perubatan dan pelan gaya hidup bagi membantu mengawal selera makan secara berperingkat dan selamat.',
+      en: 'Medical and lifestyle guidance designed to support gradual, safe appetite management.',
     },
-    badge: { ms: 'GLP-1', en: 'GLP-1' },
+    badge: { ms: 'Pelan Peribadi', en: 'Personal Plan' },
   },
   {
-    id: 'wegovy',
+    id: 'ongoing-monitoring',
     category: 'weight',
-    title: { ms: 'Wegovy', en: 'Wegovy' },
+    title: { ms: 'Pemantauan Berkala', en: 'Ongoing Monitoring' },
     shortDesc: {
-      ms: 'Pilihan preskripsi pengurusan berat badan dengan pemantauan berkala dan konsultasi peribadi oleh doktor (tertakluk kepada penilaian doktor).',
-      en: 'Prescription weight management option with regular monitoring and personal doctor consultations (subject to doctor assessment).',
+      ms: 'Susulan berkala dan konsultasi peribadi bersama doktor bagi memastikan kemajuan yang selamat dan konsisten.',
+      en: 'Regular follow-ups and private doctor consultations to ensure safe, consistent progress.',
     },
-    badge: { ms: 'Preskripsi', en: 'Prescription' },
+    badge: { ms: 'Susulan Doktor', en: 'Doctor Follow-up' },
   },
   {
     id: 'puro-fenofitto',
@@ -309,8 +309,8 @@ export const FAQS: FaqItem[] = [
       en: 'Does U.n.i KLINIK Raub offer a Weight Management program?',
     },
     answer: {
-      ms: 'Ya. Kami menyediakan program Pengurusan Berat Badan di bawah seliaan doktor termasuk pilihan Tirzepatide, Semaglutide, Wegovy dan PURO Fenofitto, tertakluk kepada penilaian kesihatan dan konsultasi doktor terlebih dahulu.',
-      en: 'Yes. We offer a doctor-supervised Weight Management program including Tirzepatide, Semaglutide, Wegovy, and PURO Fenofitto options, subject to prior health assessment and doctor consultation.',
+      ms: 'Ya. Kami menyediakan program Pengurusan Berat Badan di bawah seliaan doktor merangkumi penilaian kesihatan, kawalan selera, pemantauan berkala serta pilihan sokongan metabolik seperti PURO Fenofitto. Semua pilihan terapi perubatan akan dibincangkan secara peribadi semasa konsultasi.',
+      en: 'Yes. We offer a doctor-supervised Weight Management program covering health assessment, appetite guidance, ongoing monitoring, and metabolic support options such as PURO Fenofitto. All medical therapy options are discussed privately during consultation.',
     },
   },
   {
