@@ -50,6 +50,8 @@ export const UI = {
         screening: 'Saringan & Check-up',
       },
       bookThis: 'Tempah Servis Ini',
+      viewMore: 'Lihat lanjut',
+      closeDetail: 'Tutup',
     },
     faq: {
       eyebrow: 'Soalan Lazim (FAQ)',
@@ -170,6 +172,8 @@ export const UI = {
         screening: 'Screening & Check-up',
       },
       bookThis: 'Book This Service',
+      viewMore: 'View more',
+      closeDetail: 'Close',
     },
     faq: {
       eyebrow: 'Frequently Asked Questions',
