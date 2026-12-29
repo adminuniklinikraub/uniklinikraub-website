@@ -2,9 +2,9 @@ import type { Locale } from './clinic';
 
 export const UI = {
   ms: {
-    metaTitle: 'U.n.i KLINIK Raub — Fisioterapi, Rawatan Lutut, Khatan & Kesihatan Umum',
+    metaTitle: 'U.n.i KLINIK Raub — Rawatan Sendi, Urus Berat Badan, Pembedahan Kecil, Fisioterapi & Kesihatan Umum',
     metaDescription:
-      'U.n.i KLINIK Raub (Oakwood Wellness Sdn Bhd). Klinik moden di Jalan Tun Razak, Raub — rawatan lutut & sendi, pengurusan kesakitan, fisioterapi, khatan kanak-kanak lelaki, pembedahan kecil, saringan kesihatan & imunisasi. Menerima 8 panel, Atome & SPayLater.',
+      'U.n.i KLINIK Raub (Oakwood Wellness Sdn Bhd). Klinik moden di Jalan Tun Razak, Raub — rawatan lutut & sendi, pengurusan berat badan (Tirzepatide, Semaglutide, Wegovy, PURO Fenofitto), fisioterapi, pembedahan kecil, khatan & saringan kesihatan. Menerima 8 panel, Atome & SPayLater.',
     nav: {
       services: 'Servis',
       team: 'Pasukan',
@@ -121,9 +121,9 @@ export const UI = {
     },
   },
   en: {
-    metaTitle: 'U.n.i KLINIK Raub — Physiotherapy, Knee Care, Circumcision & General Clinic',
+    metaTitle: 'U.n.i KLINIK Raub — Joint Care, Weight Management, Minor Surgery, Physiotherapy & General Healthcare',
     metaDescription:
-      'U.n.i KLINIK Raub (Oakwood Wellness Sdn Bhd). Modern clinic on Jalan Tun Razak, Raub — knee & joint care, pain management, physiotherapy, boys circumcision (khatan), minor surgery, health screening & immunization. Accepting 8 panels, Atome & SPayLater.',
+      'U.n.i KLINIK Raub (Oakwood Wellness Sdn Bhd). Modern clinic on Jalan Tun Razak, Raub — knee & joint care, weight management (Tirzepatide, Semaglutide, Wegovy, PURO Fenofitto), physiotherapy, minor surgery, boys circumcision (khatan) & health screening. Accepting 8 panels, Atome & SPayLater.',
     nav: {
       services: 'Services',
       team: 'Team',

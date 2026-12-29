@@ -184,6 +184,16 @@ export const SERVICES: ClinicService[] = [
 
   // Tab 4: Saringan & Check-up
   {
+    id: 'weight-management',
+    category: 'screening',
+    title: { ms: 'Pengurusan Berat Badan', en: 'Weight Management' },
+    shortDesc: {
+      ms: 'Program seliaan doktor untuk pengurusan berat badan termasuk pilihan Tirzepatide, Semaglutide, Wegovy & PURO Fenofitto (tertakluk kepada penilaian doktor).',
+      en: 'Doctor-supervised weight management program including Tirzepatide, Semaglutide, Wegovy & PURO Fenofitto options (subject to doctor assessment).',
+    },
+    badge: { ms: 'Seliaan Doktor', en: 'Doctor-Guided' },
+  },
+  {
     id: 'health-screening',
     category: 'screening',
     title: { ms: 'Saringan Kesihatan Umum', en: 'General Health Screening' },
@@ -258,6 +268,17 @@ export const FAQS: FaqItem[] = [
     answer: {
       ms: 'Kami menerima 8 rakan panel: MARA, MRSM, UiTM, mednefits, PMCare, PeKa B40, e-MAS dan ASP. Kami juga menerima bayaran Tunai/QR serta Buy Now Pay Later (BNPL) melalui Atome dan SPayLater untuk rawatan terpilih.',
       en: 'We accept 8 panel partners: MARA, MRSM, UiTM, mednefits, PMCare, PeKa B40, e-MAS, and ASP. We also accept Cash/QR and Buy Now Pay Later (BNPL) via Atome and SPayLater for eligible treatments.',
+    },
+  },
+  {
+    id: 'faq-weight',
+    question: {
+      ms: 'Adakah U.n.i KLINIK Raub menyediakan program Pengurusan Berat Badan?',
+      en: 'Does U.n.i KLINIK Raub offer a Weight Management program?',
+    },
+    answer: {
+      ms: 'Ya. Kami menyediakan program Pengurusan Berat Badan di bawah seliaan doktor termasuk pilihan Tirzepatide, Semaglutide, Wegovy dan PURO Fenofitto, tertakluk kepada penilaian kesihatan dan konsultasi doktor terlebih dahulu.',
+      en: 'Yes. We offer a doctor-supervised Weight Management program including Tirzepatide, Semaglutide, Wegovy, and PURO Fenofitto options, subject to prior health assessment and doctor consultation.',
     },
   },
   {
