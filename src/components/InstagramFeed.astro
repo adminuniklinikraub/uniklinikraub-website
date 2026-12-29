@@ -8,7 +8,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = UI[locale];
-const beholdUrl = import.meta.env.PUBLIC_BEHOLD_FEED_URL ?? '';
+const beholdUrl = import.meta.env.PUBLIC_BEHOLD_FEED_URL || 'https://feeds.behold.so/GkBzkA7Vym175OUsucqG';
 
 const previewMedia = [
   '/images/hero-clinic.jpeg',
@@ -104,10 +104,11 @@ const previewMedia = [
 
         grid.innerHTML = posts
           .slice(0, 4)
-          .map((post: { mediaUrl?: string; thumbnailUrl?: string; permalink?: string; caption?: string }) => {
-            const img = post.thumbnailUrl || post.mediaUrl || '';
+          .map((post: { mediaUrl?: string; thumbnailUrl?: string; permalink?: string; caption?: string; prunedCaption?: string; sizes?: { medium?: { mediaUrl?: string } } }) => {
+            const img = post.sizes?.medium?.mediaUrl || post.thumbnailUrl || post.mediaUrl || '';
             const link = post.permalink || 'https://www.instagram.com/uniklinikraub/';
-            const caption = (post.caption || '').replace(/"/g, '&quot;').replace(/</g, '&lt;').slice(0, 110);
+            const rawCaption = post.prunedCaption || post.caption || '';
+            const caption = rawCaption.replace(/"/g, '&quot;').replace(/</g, '&lt;').slice(0, 110);
             return `
               <a href="${link}" target="_blank" rel="noopener noreferrer"
                 class="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-uni-navy/10 bg-uni-navy-deep shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
